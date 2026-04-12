@@ -184,7 +184,7 @@ async def update_user(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "InternalError", "message": str(e)}
+            content={"error": "InternalError", "message": "Error interno del servidor"}
         )
 
 
@@ -245,7 +245,7 @@ async def delete_user(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "InternalError", "message": str(e)}
+            content={"error": "InternalError", "message": "Error interno del servidor"}
         )
 
 
@@ -298,10 +298,9 @@ async def get_users_bulk(
         from app.infrastructure.db.models import UsuarioModel
         from app.main import SessionLocal
         
-        # Validar token (opcional, pero recomendado)
-        if authorization:
-            token = extract_bearer_token(authorization)
-            decode_jwt_token(token, settings.JWT_SECRET_KEY, settings.JWT_ALGORITHM)
+        # Validar token (mandatory)
+        token = extract_bearer_token(authorization)
+        decode_jwt_token(token, settings.JWT_SECRET_KEY, settings.JWT_ALGORITHM)
 
         if not request.user_ids:
             return {"users": []}
@@ -332,5 +331,5 @@ async def get_users_bulk(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "InternalError", "message": str(e)}
+            content={"error": "InternalError", "message": "Error interno del servidor"}
         )

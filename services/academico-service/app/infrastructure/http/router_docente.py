@@ -57,7 +57,7 @@ async def get_mis_clases(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -104,7 +104,7 @@ async def verificar_acceso_clase(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -168,5 +168,5 @@ async def get_alumnos_clase_docente(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )

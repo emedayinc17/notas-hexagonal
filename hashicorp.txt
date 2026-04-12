@@ -18,12 +18,12 @@ export VAULT_ADDR="http://localhost:8200"
 # Inicializa y desbloquea si es necesario
 vault status
 # Si está sellado:
-vault operator unseal uAy8EiQpYvLo2DAiN43PiI2GiRiNI8CWN0Au4fVRXFM=
+vault operator unseal <YOUR_UNSEAL_KEY>
 
 
 # Obtén el token root (si tienes acceso)
 # En producción, usa tokens con privilegios limitados
-export VAULT_TOKEN="hvs.YOrWrzKTYAeEJ95twRPyO2p1"
+export VAULT_TOKEN="<YOUR_VAULT_TOKEN>"
 
 # Verifica conexión
 vault status
@@ -81,9 +81,9 @@ vault kv put kv/notas-hexagonal/iam \
   DB_HOST='mysql.sga.svc.cluster.local' \
   DB_PORT='3306' \
   DB_USER='app_iam' \
-  DB_PASS='IAM_2025' \
+  DB_PASS='<CHANGE_ME>' \
   DB_NAME='sga_iam' \
-  JWT_SECRET='CHANGE_ME_STRONG' \
+  JWT_SECRET='<CHANGE_ME_STRONG_SECRET>' \
   ACCESS_TOKEN_EXPIRE_MINUTES='60'
 
 # Academico
@@ -92,9 +92,9 @@ vault kv put kv/notas-hexagonal/academico \
   DB_HOST='mysql.sga.svc.cluster.local' \
   DB_PORT='3306' \
   DB_USER='app_academico' \
-  DB_PASS='ACADEMICO_2025' \
+  DB_PASS='<CHANGE_ME>' \
   DB_NAME='sga_academico' \
-  JWT_SECRET='CHANGE_ME_STRONG' \
+  JWT_SECRET='<CHANGE_ME_STRONG_SECRET>' \
   ACCESS_TOKEN_EXPIRE_MINUTES='60'
 
 # Personas
@@ -103,9 +103,9 @@ vault kv put kv/notas-hexagonal/personas \
   DB_HOST='mysql.sga.svc.cluster.local' \
   DB_PORT='3306' \
   DB_USER='app_personas' \
-  DB_PASS='PERSONAS_2025' \
+  DB_PASS='<CHANGE_ME>' \
   DB_NAME='sga_personas' \
-  JWT_SECRET='CHANGE_ME_STRONG' \
+  JWT_SECRET='<CHANGE_ME_STRONG_SECRET>' \
   ACCESS_TOKEN_EXPIRE_MINUTES='60'
 
 # Notas
@@ -114,9 +114,9 @@ vault kv put kv/notas-hexagonal/notas \
   DB_HOST='mysql.sga.svc.cluster.local' \
   DB_PORT='3306' \
   DB_USER='app_notas' \
-  DB_PASS='NOTAS_2025' \
+  DB_PASS='<CHANGE_ME>' \
   DB_NAME='sga_notas' \
-  JWT_SECRET='CHANGE_ME_STRONG' \
+  JWT_SECRET='<CHANGE_ME_STRONG_SECRET>' \
   ACCESS_TOKEN_EXPIRE_MINUTES='60'
 
 ## 6) Verificar secretos (CORREGIDO: usa kv/ en lugar de secret/)
@@ -175,8 +175,8 @@ vault kv delete kv/notas-hexagonal/iam
 
 # Rotar secretos
 vault kv put kv/notas-hexagonal/iam \
-  DB_PASS='NUEVA_CONTRASEÑA_2025' \
-  JWT_SECRET='NUEVO_SECRETO_FUERTE'
+  DB_PASS='<NEW_STRONG_PASSWORD>' \
+  JWT_SECRET='<NEW_STRONG_SECRET>'
 
 # Ver metadatos de un secreto
 vault kv metadata get kv/notas-hexagonal/iam

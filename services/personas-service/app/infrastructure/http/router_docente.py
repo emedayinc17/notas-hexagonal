@@ -78,5 +78,5 @@ async def get_alumnos_por_clase(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )

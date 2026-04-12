@@ -78,6 +78,15 @@ class RegisterUserUseCase:
         if not is_valid:
             raise WeakPasswordException(error_msg)
         
+        # Restrict self-registration to safe roles only.
+        # ADMIN accounts must be created by an existing ADMIN via /v1/admin/users.
+        ALLOWED_SELF_REGISTRATION_ROLES = {"DOCENTE", "PADRE"}
+        if rol_nombre.upper() not in ALLOWED_SELF_REGISTRATION_ROLES:
+            raise RolNotFoundException(
+                f"El rol '{rol_nombre}' no está permitido para auto-registro. "
+                f"Roles permitidos: {', '.join(sorted(ALLOWED_SELF_REGISTRATION_ROLES))}"
+            )
+
         # Obtener el rol
         rol = self.rol_repository.find_by_nombre(rol_nombre)
         if not rol:

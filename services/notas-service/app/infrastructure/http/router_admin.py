@@ -318,7 +318,7 @@ async def registrar_notas_batch(
     except Exception as e:
         import traceback
         traceback.print_exc()
-        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "INTERNAL_ERROR", "message": str(e)})
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"})
 
 
 @router.get("/notas")
@@ -540,7 +540,7 @@ async def list_notas(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "InternalError", "message": str(e)}
+            content={"error": "InternalError", "message": "Error interno del servidor"}
         )
 
 
@@ -672,7 +672,7 @@ async def export_notas_csv(
     except Exception as e:
         import traceback
         traceback.print_exc()
-        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "INTERNAL_ERROR", "message": str(e)})
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"})
 
 
 @router.get("/alertas")
@@ -720,12 +720,13 @@ async def list_alertas(
     except Exception as e:
          return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "InternalError", "message": str(e)}
+            content={"error": "InternalError", "message": "Error interno del servidor"}
         )
 
 
 @router.get("/dashboard/admin")
 async def dashboard_admin(
+    authorization: Optional[str] = Header(None),
     db: Session = Depends(get_db),
     settings = Depends(get_settings),
 ):
@@ -736,6 +737,15 @@ async def dashboard_admin(
     - porcentaje por género
     """
     try:
+        token = extract_bearer_token(authorization)
+        payload = decode_jwt_token(token, settings.JWT_SECRET_KEY, settings.JWT_ALGORITHM)
+        user_id, rol = _extract_user_and_role(payload)
+        if rol != "ADMIN":
+            return JSONResponse(
+                status_code=status.HTTP_403_FORBIDDEN,
+                content={"error": "Forbidden", "message": "Solo ADMIN puede acceder al dashboard administrativo"}
+            )
+
         from sqlalchemy import text, bindparam
 
         # 1) Top tercio/quinto/décimo
@@ -852,7 +862,7 @@ async def dashboard_admin(
     except Exception as e:
         import traceback
         traceback.print_exc()
-        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error":"INTERNAL_ERROR","message":str(e)})
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error":"INTERNAL_ERROR","message":"Error interno del servidor"})
 
 
 @router.get("/dashboard/docente")
@@ -978,7 +988,7 @@ async def dashboard_docente(
     except Exception as e:
         import traceback
         traceback.print_exc()
-        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error":"INTERNAL_ERROR","message":str(e)})
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error":"INTERNAL_ERROR","message":"Error interno del servidor"})
 
 
 @router.get("/dashboard/padre")
@@ -1053,7 +1063,7 @@ async def dashboard_padre(
     except Exception as e:
         import traceback
         traceback.print_exc()
-        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error":"INTERNAL_ERROR","message":str(e)})
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error":"INTERNAL_ERROR","message":"Error interno del servidor"})
 
 
 # ============================================================================
@@ -1106,7 +1116,7 @@ async def create_tipo_evaluacion(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1114,9 +1124,14 @@ async def create_tipo_evaluacion(
 async def list_tipos_evaluacion(
     offset: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=100),
+    authorization: Optional[str] = Header(None),
     db: Session = Depends(get_db),
+    settings = Depends(get_settings),
 ):
     try:
+        token = extract_bearer_token(authorization)
+        decode_jwt_token(token, settings.JWT_SECRET_KEY, settings.JWT_ALGORITHM)
+
         from app.infrastructure.db.models import TipoEvaluacionModel
         
         query = db.query(TipoEvaluacionModel).filter(TipoEvaluacionModel.status == "ACTIVO")
@@ -1141,7 +1156,7 @@ async def list_tipos_evaluacion(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1197,7 +1212,7 @@ async def update_tipo_evaluacion(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1237,7 +1252,7 @@ async def delete_tipo_evaluacion(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1291,7 +1306,7 @@ async def create_escala(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1349,7 +1364,7 @@ async def update_escala(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1389,7 +1404,7 @@ async def delete_escala(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1487,7 +1502,7 @@ async def update_nota(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1555,6 +1570,6 @@ async def delete_nota(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 

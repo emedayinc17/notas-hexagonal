@@ -23,11 +23,7 @@ app = FastAPI(
 )
 
 # CORS - Configuración explícita
-# Determinar orígenes CORS: en desarrollo habilitamos wildcard para evitar bloqueos desde 127.0.0.1
-if settings.DEBUG:
-    cors_origins = ["*"]
-else:
-    cors_origins = settings.CORS_ORIGINS if isinstance(settings.CORS_ORIGINS, list) else ["http://localhost:8080"]
+cors_origins = settings.CORS_ORIGINS if isinstance(settings.CORS_ORIGINS, list) else ["http://localhost:8080"]
 
 print(f"✅ Configurando CORS con orígenes: {cors_origins}")
 
