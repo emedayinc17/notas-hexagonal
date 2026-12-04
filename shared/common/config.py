@@ -26,8 +26,8 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = False
     
-    # CORS
-    CORS_ORIGINS: Union[list[str], str] = ["*"]
+    # CORS — default to restrictive origins; override via env var for production
+    CORS_ORIGINS: Union[list[str], str] = ["http://localhost:8080", "http://127.0.0.1:8080"]
     
     # Pagination
     DEFAULT_PAGE_SIZE: int = 20

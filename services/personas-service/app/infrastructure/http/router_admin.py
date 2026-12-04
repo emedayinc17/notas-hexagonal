@@ -274,7 +274,7 @@ async def update_alumno(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -314,7 +314,7 @@ async def delete_alumno(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -459,7 +459,7 @@ async def update_padre(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -499,7 +499,7 @@ async def delete_padre(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -564,7 +564,7 @@ async def link_padre_alumno(
                 status_code=status.HTTP_409_CONFLICT,
                 content={
                     "error": "TIPO_RELACION_DUPLICADA", 
-                    "message": str(e)
+                    "message": "Error interno del servidor"
                 }
             )
         
@@ -577,7 +577,7 @@ async def link_padre_alumno(
         # Error genérico
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -628,7 +628,7 @@ async def matricular_alumno(
         # Unexpected error
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)},
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"},
         )
 
 
@@ -728,7 +728,7 @@ async def delete_matricula(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -773,7 +773,7 @@ async def delete_relacion(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -920,7 +920,7 @@ async def get_alumnos_por_clase(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -962,5 +962,5 @@ async def get_matriculas_counts(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )

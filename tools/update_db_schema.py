@@ -4,11 +4,11 @@ import os
 # Do NOT load .env to avoid picking up restricted app_notas user
 # load_dotenv(dotenv_path='e:/Notas-hexagonal/services/notas-service/.env')
 
-# Use root credentials for schema updates
-DB_HOST = "localhost"
-DB_USER = "root"
-DB_PASSWORD = "admin" # Assuming standard dev password
-DB_PORT = 3306
+# Use root credentials for schema updates — read from environment variables
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_USER = os.environ.get("DB_USER", "root")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+DB_PORT = int(os.environ.get("DB_PORT", "3306"))
 
 def update_schema():
     conn = None

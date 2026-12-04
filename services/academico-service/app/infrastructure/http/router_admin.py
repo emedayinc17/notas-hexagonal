@@ -141,7 +141,7 @@ async def create_grado(
         traceback.print_exc(file=sys.stderr)
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)},
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"},
         )
 
 
@@ -225,7 +225,7 @@ async def update_grado(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -266,7 +266,7 @@ async def delete_grado(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -412,7 +412,7 @@ async def update_curso(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -468,7 +468,7 @@ async def delete_curso(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -595,7 +595,7 @@ async def update_seccion(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -651,7 +651,7 @@ async def delete_seccion(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -671,7 +671,7 @@ async def create_periodo_tipo(
         tipo = use_case.execute(request.nombre, request.num_periodos, request.descripcion)
         return {"id": tipo.id, "nombre": tipo.nombre}
     except Exception as e:
-        return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"error": "Error", "message": str(e)})
+        return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"error": "Error", "message": "Error interno del servidor"})
 
 
 
@@ -706,7 +706,7 @@ async def list_tipos_periodo(
     except Exception as e:
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -729,7 +729,7 @@ async def create_periodo(
         )
         return {"id": periodo.id, "nombre": periodo.nombre, "status": periodo.status}
     except Exception as e:
-        return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"error": "Error", "message": str(e)})
+        return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"error": "Error", "message": "Error interno del servidor"})
 
 
 @router.get("/periodos")
@@ -772,7 +772,7 @@ async def list_periodos(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -853,7 +853,7 @@ async def update_periodo(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -909,7 +909,7 @@ async def delete_periodo(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1155,7 +1155,7 @@ async def update_clase(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1195,7 +1195,7 @@ async def delete_clase(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1302,7 +1302,7 @@ async def get_alumnos_de_clase(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1335,7 +1335,7 @@ async def list_escalas(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1377,7 +1377,7 @@ async def list_umbrales(
     except Exception as e:
         import traceback
         traceback.print_exc()
-        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "INTERNAL_ERROR", "message": str(e)})
+        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"})
 
 
 @router.get("/admin/escalas")
@@ -1421,7 +1421,7 @@ async def list_escalas_admin(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1472,7 +1472,7 @@ async def list_escalas_docente(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
 
 
@@ -1520,5 +1520,5 @@ async def get_docentes_activos(
         traceback.print_exc()
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"error": "INTERNAL_ERROR", "message": str(e)}
+            content={"error": "INTERNAL_ERROR", "message": "Error interno del servidor"}
         )
